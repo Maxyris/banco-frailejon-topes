@@ -48,14 +48,19 @@ public class TopesRepositorio {
     }
 
     /**
-     * Lectura que bloquea la fila del cliente hasta el fin de la transacción. Serializa
-     * las solicitudes concurrentes del mismo cliente sin afectar a los demás.
+     * Bloquea la fila del cliente hasta el fin de la transacción y luego lee su estado.
+     * Serializa las solicitudes concurrentes del mismo cliente sin afectar a los demás.
+     *
+     * <p>Son dos sentencias a propósito: en READ COMMITTED, un {@code SELECT ... JOIN ... FOR UPDATE}
+     * que espera el bloqueo revalida solo la fila bloqueada y devuelve la solicitud programada
+     * de la foto anterior a la espera. Leer después de obtener el bloqueo usa una foto nueva.
      */
     public Mono<EstadoTopesCliente> buscarEstadoParaActualizar(String clienteId) {
-        return db.sql(SELECT_ESTADO + " FOR UPDATE OF c")
+        return db.sql("SELECT cliente_id FROM configuracion_topes WHERE cliente_id = :clienteId FOR UPDATE")
                 .bind("clienteId", clienteId)
-                .map(TopesRepositorio::aEstado)
-                .one();
+                .map(fila -> fila.get(0, String.class))
+                .one()
+                .flatMap(this::buscarEstado);
     }
 
     public Mono<Void> actualizarTopes(String clienteId, long topeDiario, long topeTransferencia, Instant ahora) {
