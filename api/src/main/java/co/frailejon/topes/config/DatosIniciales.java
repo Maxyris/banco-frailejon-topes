@@ -5,6 +5,7 @@ import java.time.Duration;
 import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
+import java.time.temporal.ChronoUnit;
 import java.util.UUID;
 
 import org.slf4j.Logger;
@@ -42,7 +43,7 @@ public class DatosIniciales {
     }
 
     public Mono<Void> cargar() {
-        Instant arranque = reloj.instant();
+        Instant arranque = reloj.instant().truncatedTo(ChronoUnit.SECONDS);
         Mono<Void> limpiar = Flux.concat(
                         ejecutar("DELETE FROM solicitud_cambio_tope"),
                         ejecutar("DELETE FROM configuracion_topes"),
