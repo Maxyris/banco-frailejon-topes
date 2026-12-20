@@ -16,9 +16,13 @@
       [attr.aria-invalid]="errorDiario() ? 'true' : 'false'"
       [attr.aria-describedby]="errorDiario() ? 'ayuda-diario error-diario' : 'ayuda-diario'"
     />
-    @if (errorDiario(); as error) {
-      <p id="error-diario" class="error"><span aria-hidden="true">⚠ </span>{{ error }}</p>
-    }
+    <!-- Siempre presente para reservar su espacio: si apareciera al salir del campo, desplazaría
+         el botón entre mousedown y mouseup y el clic de enviar se perdería. -->
+    <p id="error-diario" class="error">
+      @if (errorDiario(); as error) {
+        <span aria-hidden="true">⚠ </span>{{ error }}
+      }
+    </p>
   </div>
 
   <div class="campo">
@@ -38,9 +42,13 @@
       [attr.aria-invalid]="errorTransferencia() ? 'true' : 'false'"
       [attr.aria-describedby]="errorTransferencia() ? 'ayuda-transferencia error-transferencia' : 'ayuda-transferencia'"
     />
-    @if (errorTransferencia(); as error) {
-      <p id="error-transferencia" class="error"><span aria-hidden="true">⚠ </span>{{ error }}</p>
-    }
+    <!-- Siempre presente para reservar su espacio: si apareciera al salir del campo, desplazaría
+         el botón entre mousedown y mouseup y el clic de enviar se perdería. -->
+    <p id="error-transferencia" class="error">
+      @if (errorTransferencia(); as error) {
+        <span aria-hidden="true">⚠ </span>{{ error }}
+      }
+    </p>
   </div>
 
   @if (errorGeneral(); as error) {

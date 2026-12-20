@@ -69,7 +69,8 @@ export class CambiarTopesForm {
 
     const { valores } = this.validacion();
     if (!valores) {
-      this.enfocarPrimerError();
+      // Diferido: Firefox devuelve el foco al botón si se mueve dentro del mismo evento submit.
+      setTimeout(() => this.enfocarPrimerError());
       return;
     }
 
@@ -98,7 +99,7 @@ export class CambiarTopesForm {
     this.errorServidorGeneral.set(
       error.campos?.length ? null : (mensajeGeneral(error.codigo) ?? error.mensaje),
     );
-    queueMicrotask(() => this.enfocarPrimerError());
+    setTimeout(() => this.enfocarPrimerError());
   }
 
   private errorDe(campo: Campo): string | null {
