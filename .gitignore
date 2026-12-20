@@ -1,0 +1,24 @@
+# Java / Maven
+api/target/
+*.class
+*.log
+
+# Node / Angular
+web/node_modules/
+web/dist/
+web/.angular/
+web/coverage/
+web/test-results/
+web/playwright-report/
+
+# IDE / SO
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Enunciado y archivos locales de la prueba
+enunciado-candidato.md
+*.zip
+perf/results/
