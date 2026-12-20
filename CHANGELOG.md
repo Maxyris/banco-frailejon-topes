@@ -2,6 +2,21 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [versionamiento semántico](https://semver.org/lang/es/).
 
+## [0.2.0] — 2026-12-20
+
+### Agregado
+- Pantalla **Mis topes** en Angular 21: cuenta y celular enmascarados, topes vigentes, cambio programado, límites del segmento y formulario **Cambiar topes**.
+- Validación en el cliente con las mismas reglas, el mismo orden y los mismos códigos que el servidor, usando los límites que entrega la API.
+- Errores del servidor junto a cada campo, estados de carga, error y envío, y resultado aplicado o programado con su fecha.
+- Pruebas con Vitest y revisión de accesibilidad WCAG 2.2 AA con Playwright y axe en Chrome, Edge y Firefox.
+
+### Corregido
+- El clic de enviar ya no se pierde cuando aparece un error al salir del último campo.
+- El foco llega al primer error en Firefox y al aviso de resultado después de enviar.
+
+### Seguridad
+- Ningún dato del cliente se guarda en el almacenamiento del navegador. Si la API falla, no se muestran datos anteriores como vigentes.
+
 ## [0.1.0] — 2026-12-20
 
 ### Agregado

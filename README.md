@@ -5,6 +5,7 @@ Corte vertical del portal para que un cliente consulte sus topes de transferenci
 | Carpeta | Qué hay |
 |---|---|
 | `api/` | Servicio Java 17 + Spring Boot 3.4 + WebFlux + R2DBC sobre PostgreSQL 16 |
+| `web/` | Cliente Angular 21 (standalone, signals) con la pantalla **Mis topes** |
 | `perf/` | Medición de rendimiento de `GET /api/v1/topes` (autocannon, 50 conexiones) |
 | `docker-compose.yml` | Base de datos PostgreSQL para ejecución local |
 
@@ -14,7 +15,7 @@ Documentos: [DECISIONES.md](DECISIONES.md) · [INCIDENTE.md](INCIDENTE.md) · [R
 
 - JDK 17 o superior (el proyecto compila con `release 17`).
 - Docker Desktop en ejecución: la base de datos local y las pruebas de integración (Testcontainers) lo usan.
-- Node.js 20 o superior, solo para la medición de rendimiento.
+- Node.js 20 o superior y npm 11 (`npx npm@11`): npm 10.9 falla al resolver las dependencias opcionales de Vitest.
 
 Maven no hace falta instalarlo: se usa el Maven Wrapper (`mvnw`).
 
@@ -27,6 +28,14 @@ docker compose up -d --wait
 ```powershell
 cd api; .\mvnw.cmd spring-boot:run
 ```
+
+Con la API corriendo, en otra terminal:
+
+```powershell
+cd web; npx npm@11 ci; npm start
+```
+
+La pantalla queda en `http://localhost:4200`. El proxy de desarrollo (`web/proxy.conf.json`) reenvía `/api` a la API y agrega `X-Cliente-Id: c-2b8e40`, como lo haría la puerta de enlace. El cliente nunca envía ni conoce la identidad.
 
 La API queda en `http://localhost:8080`. Al iniciar, carga los límites de segmento y los 5 clientes de prueba del enunciado; cada arranque borra y recarga esos datos.
 
@@ -53,6 +62,28 @@ cd api; .\mvnw.cmd test
 | `ValidadorTopesTest` | Cada regla 422 por separado, su prioridad y la clasificación aumento/reducción |
 | `ConsultarTopesTest` | GET: enmascarado, topes que rigen según el reloj, aumento vencido, límites leídos de la BD, vista `topes_vigentes`, 404 |
 | `SolicitarCambioTest` | POST: APLICADA/PROGRAMADA, caso mixto, reemplazo del programado, consolidación del vencido, concurrencia, cada código 400/404/422 |
+
+Pruebas del cliente (Vitest: reglas, estados, errores del servidor y almacenamiento):
+
+```powershell
+cd web; npm test
+```
+
+### Accesibilidad (WCAG 2.2 AA)
+
+Playwright con axe-core revisa la pantalla cargada, los errores visibles, el error de API y el resultado. También comprueba que a 360 px no haya desplazamiento horizontal, que se pueda operar con teclado y que el almacenamiento del navegador quede vacío. La API se simula con `page.route`, así que no hace falta tenerla corriendo.
+
+```powershell
+cd web; npx playwright install chromium; npm run e2e
+```
+
+```powershell
+cd web; npm run e2e:firefox
+```
+
+`npm run e2e` corre Chrome y Edge, este último con el Edge instalado. `e2e:firefox` corre Firefox dentro de la imagen oficial de Playwright en Docker, porque Smart App Control de Windows bloquea el `firefox.exe` sin firma que descarga Playwright. En Linux o macOS, `npm run e2e:todos` corre los tres navegadores localmente.
+
+Resultado actual: 7/7 en Chrome, 7/7 en Edge, 7/7 en Firefox, sin violaciones de axe.
 
 ### Rendimiento
 
