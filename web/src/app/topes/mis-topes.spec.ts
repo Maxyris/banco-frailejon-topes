@@ -56,6 +56,7 @@ describe('MisTopes', () => {
       providers: [provideHttpClient(), provideHttpClientTesting()],
     });
     fixture = TestBed.createComponent(MisTopes);
+    document.body.appendChild(fixture.nativeElement);
     http = TestBed.inject(HttpTestingController);
     el = fixture.nativeElement;
   });
@@ -191,6 +192,7 @@ describe('MisTopes', () => {
 
       const aviso = el.querySelector('.resultado[role=status]')?.textContent ?? '';
       expect(aviso).toContain('Tu aumento quedó programado');
+      expect(document.activeElement?.classList.contains('resultado')).toBe(true);
       expect(aviso).toMatch(/19 de diciembre de 2026, 10:04/);
       expect(texto()).toMatch(/Cambio programado.*\$\s?10\.000\.000/);
     });

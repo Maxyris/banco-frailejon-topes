@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnInit, inject, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, Injector, OnInit, afterNextRender, inject, signal, viewChild } from '@angular/core';
 
 import { CambiarTopesForm } from './cambiar-topes-form';
 import { fechaColombia, pesos } from './formato';
@@ -19,6 +19,7 @@ type Estado = 'cargando' | 'listo' | 'error';
 })
 export class MisTopes implements OnInit {
   private readonly api = inject(TopesApiService);
+  private readonly injector = inject(Injector);
 
   readonly estado = signal<Estado>('cargando');
   readonly datos = signal<TopesCliente | null>(null);
@@ -60,6 +61,7 @@ export class MisTopes implements OnInit {
   alRegistrar(solicitud: SolicitudRegistrada): void {
     this.resultado.set(solicitud);
     this.cargar();
-    queueMicrotask(() => this.avisoResultado()?.nativeElement.focus());
+    // Tras dibujar el aviso: así el lector de pantalla lo lee y la vista se desplaza hasta él.
+    afterNextRender(() => this.avisoResultado()?.nativeElement.focus(), { injector: this.injector });
   }
 }
