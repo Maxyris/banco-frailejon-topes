@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: topes-api
+  r2dbc:
+    url: ${TOPES_DB_URL:r2dbc:postgresql://localhost:5432/topes}
+    username: ${TOPES_DB_USER:topes}
+    password: ${TOPES_DB_PASSWORD:topes-local}
+    pool:
+      initial-size: 5
+      max-size: 20
+      max-acquire-time: 2s
+  sql:
+    init:
+      mode: always
+
+server:
+  port: 8080
+
+topes:
+  datos-iniciales:
+    # Carga los clientes de prueba del enunciado al iniciar (borra y recarga).
+    cargar: true
+
+logging:
+  level:
+    root: INFO

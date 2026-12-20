@@ -22,3 +22,4 @@ Thumbs.db
 enunciado-candidato.md
 *.zip
 perf/results/
+perf/node_modules/

@@ -1,0 +1,11 @@
+{
+  "name": "topes-perf",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "get-topes": "node get-topes.mjs"
+  },
+  "devDependencies": {
+    "autocannon": "^8.0.0"
+  }
+}
