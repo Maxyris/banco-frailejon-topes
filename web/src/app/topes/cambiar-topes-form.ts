@@ -104,8 +104,14 @@ export class CambiarTopesForm {
   private errorDe(campo: Campo): string | null {
     const delServidor = this.erroresServidor()[campo];
     if (delServidor) return delServidor;
-    if (!this.intentoEnviar() && !this.tocado()[campo]) return null;
     const codigo: CodigoError | undefined = this.validacion().campos[campo];
+    // El error entre campos aparece en cuanto se toca cualquiera de los dos: bajar el diario
+    // por debajo del de transferencia invalida el otro campo.
+    const tocado =
+      this.intentoEnviar() ||
+      this.tocado()[campo] ||
+      (codigo === 'TRANSFERENCIA_SUPERA_DIARIO' && this.tocado().topeDiario);
+    if (!tocado) return null;
     return codigo ? mensajeDeCampo(codigo, campo, this.topes().limites) : null;
   }
 
