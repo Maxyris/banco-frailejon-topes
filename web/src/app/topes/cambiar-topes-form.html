@@ -1,0 +1,66 @@
+<form novalidate (submit)="enviar($event)" aria-labelledby="titulo-cambiar" [attr.aria-busy]="enviando()">
+  <div class="campo">
+    <label for="topeDiario">Nuevo tope diario (pesos)</label>
+    <p id="ayuda-diario" class="ayuda">{{ ayudaDiario() }}</p>
+    <input
+      #inputDiario
+      id="topeDiario"
+      name="topeDiario"
+      type="text"
+      inputmode="numeric"
+      autocomplete="off"
+      required
+      [value]="textoDiario()"
+      (input)="cambiar('topeDiario', $event)"
+      (blur)="salir('topeDiario')"
+      [attr.aria-invalid]="errorDiario() ? 'true' : 'false'"
+      [attr.aria-describedby]="errorDiario() ? 'ayuda-diario error-diario' : 'ayuda-diario'"
+    />
+    <!-- Siempre presente para reservar su espacio: si apareciera al salir del campo, desplazaría
+         el botón entre mousedown y mouseup y el clic de enviar se perdería. -->
+    <p id="error-diario" class="error">
+      @if (errorDiario(); as error) {
+        <span aria-hidden="true">⚠ </span>{{ error }}
+      }
+    </p>
+  </div>
+
+  <div class="campo">
+    <label for="topePorTransferencia">Nuevo tope por transferencia (pesos)</label>
+    <p id="ayuda-transferencia" class="ayuda">{{ ayudaTransferencia() }} No puede superar el tope diario.</p>
+    <input
+      #inputTransferencia
+      id="topePorTransferencia"
+      name="topePorTransferencia"
+      type="text"
+      inputmode="numeric"
+      autocomplete="off"
+      required
+      [value]="textoTransferencia()"
+      (input)="cambiar('topePorTransferencia', $event)"
+      (blur)="salir('topePorTransferencia')"
+      [attr.aria-invalid]="errorTransferencia() ? 'true' : 'false'"
+      [attr.aria-describedby]="errorTransferencia() ? 'ayuda-transferencia error-transferencia' : 'ayuda-transferencia'"
+    />
+    <!-- Siempre presente para reservar su espacio: si apareciera al salir del campo, desplazaría
+         el botón entre mousedown y mouseup y el clic de enviar se perdería. -->
+    <p id="error-transferencia" class="error">
+      @if (errorTransferencia(); as error) {
+        <span aria-hidden="true">⚠ </span>{{ error }}
+      }
+    </p>
+  </div>
+
+  @if (errorGeneral(); as error) {
+    <p #alertaGeneral class="alerta" role="alert" tabindex="-1">{{ error }}</p>
+  }
+
+  <p class="aviso">
+    Por tu seguridad, los <strong>aumentos rigen 24 horas después</strong> de solicitarlos. Las reducciones rigen de
+    inmediato. Si tienes un cambio programado, una nueva solicitud lo reemplaza.
+  </p>
+
+  <button type="submit" class="boton" [attr.aria-disabled]="enviando()">
+    {{ enviando() ? 'Enviando solicitud…' : 'Solicitar cambio' }}
+  </button>
+</form>

@@ -1,0 +1,102 @@
+/* Paleta con contraste AA verificado sobre blanco y sobre --fondo. */
+:root {
+  --primario: #0b5d3b;       /* 7,6:1 sobre blanco */
+  --primario-hover: #084a2f;
+  --texto: #1b1f1d;
+  --texto-secundario: #4a524e; /* 7,9:1 */
+  --borde: #d5dbd8;
+  --borde-control: #6b746f;  /* 4,8:1, componentes de interfaz (1.4.11) */
+  --error: #b3261e;          /* 6,1:1 */
+  --fondo: #f4f6f5;
+  --fondo-error: #fdecea;
+  --fondo-exito: #e6f3ec;
+  --foco: #1a4fd0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--texto);
+  background: var(--fondo);
+}
+
+main {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+main:focus {
+  outline: none;
+}
+
+.encabezado {
+  background: var(--primario);
+  color: #fff;
+  padding: 0.75rem 1rem;
+}
+
+.marca {
+  margin: 0;
+  max-width: 48rem;
+  margin-inline: auto;
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+
+.saltar {
+  position: absolute;
+  inset-inline-start: 0.5rem;
+  inset-block-start: -3rem;
+  background: #fff;
+  color: var(--primario);
+  padding: 0.5rem 0.75rem;
+  z-index: 10;
+}
+
+.saltar:focus {
+  inset-block-start: 0.5rem;
+}
+
+.boton {
+  font: inherit;
+  font-weight: 600;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0.625rem 1.25rem;
+  border: 2px solid var(--primario);
+  border-radius: 0.375rem;
+  background: var(--primario);
+  color: #fff;
+  cursor: pointer;
+}
+
+.boton:hover {
+  background: var(--primario-hover);
+}
+
+.boton.secundario {
+  background: #fff;
+  color: var(--primario);
+}
+
+/* Foco visible y no oculto (2.4.7, 2.4.11). */
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

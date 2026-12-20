@@ -1,0 +1,118 @@
+<h1>Mis topes</h1>
+
+@if (resultado(); as r) {
+  <div #avisoResultado class="resultado" role="status" tabindex="-1">
+    @if (r.estado === 'PROGRAMADA') {
+      <p>
+        <strong>Tu aumento quedó programado.</strong> Rige desde el
+        <time [attr.datetime]="r.rigeDesde">{{ fecha(r.rigeDesde) }}</time> (hora de Colombia). Mientras tanto siguen
+        vigentes tus topes actuales.
+      </p>
+    } @else {
+      <p>
+        <strong>Tu cambio quedó aplicado</strong> desde el
+        <time [attr.datetime]="r.rigeDesde">{{ fecha(r.rigeDesde) }}</time> (hora de Colombia).
+      </p>
+    }
+    <p>Tope diario {{ pesos(r.topeDiario) }} · Tope por transferencia {{ pesos(r.topePorTransferencia) }}</p>
+  </div>
+}
+
+@switch (estado()) {
+  @case ('cargando') {
+    <p class="cargando" role="status">Cargando tus topes…</p>
+  }
+  @case ('error') {
+    <div class="alerta" role="alert">
+      <p>{{ mensajeError() }}</p>
+      <p>No mostramos información anterior para no confundirte con topes que podrían no ser los vigentes.</p>
+      <button type="button" class="boton secundario" (click)="cargar()">Reintentar</button>
+    </div>
+  }
+  @case ('listo') {
+    @if (datos(); as d) {
+      <div [attr.aria-busy]="actualizando()">
+        <section aria-labelledby="titulo-cuenta" class="tarjeta">
+          <h2 id="titulo-cuenta">Tu cuenta</h2>
+          <dl class="datos">
+            <div>
+              <dt>Cuenta</dt>
+              <dd>{{ d.cuenta }}</dd>
+            </div>
+            <div>
+              <dt>Celular de notificaciones</dt>
+              <dd>{{ d.celularNotificaciones }}</dd>
+            </div>
+            <div>
+              <dt>Segmento</dt>
+              <dd>{{ d.segmento }}</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section aria-labelledby="titulo-vigentes" class="tarjeta">
+          <h2 id="titulo-vigentes">Topes vigentes</h2>
+          <dl class="datos montos">
+            <div>
+              <dt>Tope diario</dt>
+              <dd>{{ pesos(d.vigentes.topeDiario) }}</dd>
+            </div>
+            <div>
+              <dt>Tope por transferencia</dt>
+              <dd>{{ pesos(d.vigentes.topePorTransferencia) }}</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section aria-labelledby="titulo-programado" class="tarjeta">
+          <h2 id="titulo-programado">Cambio programado</h2>
+          @if (d.cambioProgramado; as c) {
+            <dl class="datos montos">
+              <div>
+                <dt>Tope diario</dt>
+                <dd>{{ pesos(c.topeDiario) }}</dd>
+              </div>
+              <div>
+                <dt>Tope por transferencia</dt>
+                <dd>{{ pesos(c.topePorTransferencia) }}</dd>
+              </div>
+              <div>
+                <dt>Rige desde</dt>
+                <dd><time [attr.datetime]="c.rigeDesde">{{ fecha(c.rigeDesde) }}</time></dd>
+              </div>
+            </dl>
+          } @else {
+            <p>No tienes cambios programados.</p>
+          }
+        </section>
+
+        <section aria-labelledby="titulo-limites" class="tarjeta">
+          <h2 id="titulo-limites">Límites de tu segmento</h2>
+          <dl class="datos">
+            <div>
+              <dt>Mínimo de cada tope</dt>
+              <dd>{{ pesos(d.limites.minimo) }}</dd>
+            </div>
+            <div>
+              <dt>Máximo diario</dt>
+              <dd>{{ pesos(d.limites.maximoDiario) }}</dd>
+            </div>
+            <div>
+              <dt>Máximo por transferencia</dt>
+              <dd>{{ pesos(d.limites.maximoPorTransferencia) }}</dd>
+            </div>
+            <div>
+              <dt>Múltiplo</dt>
+              <dd>{{ pesos(d.limites.multiplo) }}</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section aria-labelledby="titulo-cambiar" class="tarjeta">
+          <h2 id="titulo-cambiar">Cambiar topes</h2>
+          <app-cambiar-topes-form [topes]="d" (registrada)="alRegistrar($event)" />
+        </section>
+      </div>
+    }
+  }
+}
