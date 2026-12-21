@@ -2,6 +2,19 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [versionamiento semántico](https://semver.org/lang/es/).
 
+## [1.0.0] — 2026-12-20
+
+Entrega completa de la prueba técnica.
+
+### Agregado
+- `INCIDENTE.md`: cronología, hipótesis descartadas con evidencia, causa raíz (job del servidor) y causa contribuyente (cliente 1.4.2), contención, acciones permanentes y verificación antes de junio.
+- `RIESGOS.md`: 14 riesgos del corte con probabilidad, impacto, mitigación y verificación.
+- `GUIA-EXTENSION.md`: cómo agregar el tope de transferencias a otros bancos.
+- `DECISIONES.md`: supuestos, 33 decisiones con alternativas y lo que se probó y lo que no.
+
+### Corregido
+- La carga de datos de prueba (que borra y recarga las tablas) solo se enciende con el perfil `local`.
+
 ## [0.2.0] — 2026-12-20
 
 ### Agregado
