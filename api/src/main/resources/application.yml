@@ -1,6 +1,10 @@
 spring:
   application:
     name: topes-api
+  profiles:
+    # Sin perfil explícito se usa "local" (datos de prueba). En otros ambientes se fija
+    # SPRING_PROFILES_ACTIVE y la carga de datos queda apagada.
+    default: local
   r2dbc:
     url: ${TOPES_DB_URL:r2dbc:postgresql://localhost:5432/topes}
     username: ${TOPES_DB_USER:topes}
@@ -18,8 +22,8 @@ server:
 
 topes:
   datos-iniciales:
-    # Carga los clientes de prueba del enunciado al iniciar (borra y recarga).
-    cargar: true
+    # Borra y recarga los clientes de prueba: nunca encendido por defecto.
+    cargar: false
 
 logging:
   level:

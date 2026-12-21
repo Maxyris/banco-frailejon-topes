@@ -1,0 +1,4 @@
+# Perfil de desarrollo local: carga los clientes de prueba del enunciado al iniciar.
+topes:
+  datos-iniciales:
+    cargar: true
