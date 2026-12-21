@@ -1,5 +1,5 @@
 # Registro de decisiones — DS-FS-20261218-sraf
-Inicio: 18:25 · Fin de la Parte 1: 18:39 · Fin: 19:12 (20 de diciembre de 2026, hora de Colombia)
+Inicio: 18:25 · Fin de la Parte 1: 18:39 · Fin: 19:06 (20 de diciembre de 2026, hora de Colombia)
 
 Las horas son reales y salen de la historia de commits (`git log --format="%ad %s" --date=format:%H:%M`). El inicio es la hora del primer commit, cuando arrancó el trabajo sobre el repositorio.
 
